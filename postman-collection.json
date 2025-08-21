@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "Subscription Manager API",
+    "_postman_id": "d6a7f2c0-1234-5678-9abc-subscription-manager",
+    "description": "Postman collection for Subscription Manager Microservice (Activate / Deactivate / Get Subscription).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Activate Subscription",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subscriptionId\": \"sub123\",\n  \"startDate\": \"2025-08-20\",\n  \"maxScans\": 100\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/subscription/activate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "subscription", "activate"]
+        }
+      }
+    },
+    {
+      "name": "Deactivate Subscription",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subscriptionId\": \"sub123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/subscription/deactivate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "subscription", "deactivate"]
+        }
+      }
+    },
+    {
+      "name": "Get Subscription By ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/subscription/sub123",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "subscription", "sub123"]
+        }
+      }
+    }
+  ]
+}
